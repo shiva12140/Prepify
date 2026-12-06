@@ -32,9 +32,10 @@ const YearlyStreak = ({ data }: { data: StreakData[] }) => {
     }
   });
 
-  const weeks = data.reduce((acc: any, day) => {
-    acc[day.week] = acc[day.week] || [];
-    acc[day.week].push(day);
+  const weeks = data.reduce<Record<string, StreakData[]>>((acc, day) => {
+    const key = String(day.week);
+    acc[key] = acc[key] || [];
+    acc[key].push(day);
     return acc;
   }, {});
 

@@ -11,7 +11,6 @@ import {
   CheckCircle,
   Brain,
   TrendingUp,
-  AlertCircle,
   Clock,
   MessageSquare,
   Loader2,

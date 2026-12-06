@@ -1,7 +1,6 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import React, { useEffect, useState, useRef, useCallback } from "react";
-import { getNoteContentUrl } from "../api/notesService";
 import SecurePdfViewer from "../components/SecurePdfViewer"; // <--- Imported new component
 import {
   Upload,
@@ -203,7 +202,7 @@ const Notes: React.FC = () => {
         const lastSession = existingSessions[0];
         setSessionId(lastSession.id);
         const history = await fetchChatHistory(lastSession.id);
-        const formattedHistory: ChatMessage[] = history.map((msg: any) => ({
+        const formattedHistory: ChatMessage[] = history.map((msg: ChatMessage) => ({
           role: msg.role,
           content: msg.content,
         }));

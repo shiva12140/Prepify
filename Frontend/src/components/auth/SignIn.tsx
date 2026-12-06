@@ -1,4 +1,5 @@
 import React, { useState, type FormEvent } from "react";
+import axios from "axios";
 import { Mail, Lock, LogIn } from "lucide-react";
 import API from "../../api/api";
 import { useAuth } from "../context/AuthContext";
@@ -25,11 +26,11 @@ const SignIn: React.FC<SignInProps> = ({ onSwitchToSignUp }) => {
         res.data.username || res.data.user?.username || "User",
         res.data.access_token
       );
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Login error:", err);
 
       let errorMessage = "Login failed.";
-      if (err.response?.data?.detail) {
+      if (axios.isAxiosError(err) && err.response?.data?.detail) {
         const detail = err.response.data.detail;
         if (typeof detail === "string") errorMessage = detail;
         else if (Array.isArray(detail)) {

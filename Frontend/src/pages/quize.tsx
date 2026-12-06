@@ -1,4 +1,5 @@
 import React, { useState, useRef } from "react";
+import axios from "axios";
 import {
   FileSpreadsheet,
   ListChecks,
@@ -80,7 +81,9 @@ const ResumeGeneratedQuize: React.FC = () => {
     for (let i = 1; i <= pdf.numPages; i++) {
       const page = await pdf.getPage(i);
       const textContent = await page.getTextContent();
-      const pageText = textContent.items.map((item: any) => item.str).join(" ");
+      const pageText = textContent.items
+        .map((item) => ("str" in item ? item.str : ""))
+        .join(" ");
       fullText += pageText + "\n";
     }
     return fullText;
@@ -115,23 +118,23 @@ const ResumeGeneratedQuize: React.FC = () => {
       const response = await API.post(endpoint, payload);
       setQuizData(response.data);
       setShowQuiz(true);
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Quiz Generation Error:", error);
       let errorMessage = "Failed to generate quiz. Check login status.";
-      if (error.response?.data?.detail) {
-        if (typeof error.response.data.detail === "string") {
-          errorMessage = error.response.data.detail;
-        } else if (
-          Array.isArray(error.response.data.detail) &&
-          error.response.data.detail.length > 0
-        ) {
-          const firstError = error.response.data.detail[0];
-          errorMessage = `Validation Error: Field '${firstError.loc.join(
-            " -> "
-          )}' ${firstError.msg}`;
+      if (axios.isAxiosError(error)) {
+        const detail = error.response?.data?.detail;
+        if (detail) {
+          if (typeof detail === "string") {
+            errorMessage = detail;
+          } else if (Array.isArray(detail) && detail.length > 0) {
+            const firstError = detail[0];
+            errorMessage = `Validation Error: Field '${firstError.loc.join(
+              " -> "
+            )}' ${firstError.msg}`;
+          }
+        } else if (error.code === "ERR_BAD_REQUEST") {
+          errorMessage = "Server rejected the data. Are you logged in?";
         }
-      } else if (error.code === "ERR_BAD_REQUEST") {
-        errorMessage = "Server rejected the data. Are you logged in?";
       }
       setFileError(errorMessage);
     } finally {
@@ -151,7 +154,17 @@ const ResumeGeneratedQuize: React.FC = () => {
 
   // ---- UI COMPONENTS ----
 
-  const OutputTypeOption = ({ icon, title, desc, value }: any) => (
+  const OutputTypeOption = ({
+    icon,
+    title,
+    desc,
+    value,
+  }: {
+    icon: React.ReactNode;
+    title: string;
+    desc: string;
+    value: "mcq";
+  }) => (
     <div
       onClick={() => setQuizType(value)}
       className={`p-3 rounded-xl border-2 transition-all cursor-pointer flex flex-col gap-2 group h-full

@@ -8,7 +8,7 @@ interface Props {
   improvements: string[];
 }
 
-const ScoreCard = ({ label, value }: any) => (
+const ScoreCard = ({ label, value }: { label: string; value: number }) => (
   // Updated: Transparent/Darker background for individual score items
   <div className="p-4 text-center bg-[#1A2517]/50 border border-white/5 rounded-xl">
     <p className="text-3xl font-bold text-[#ACC8A2]">{value}%</p>

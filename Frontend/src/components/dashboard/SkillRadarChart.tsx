@@ -7,7 +7,13 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-const SkillRadarChart = ({ data }: { data: any[] }) => (
+interface SkillPoint {
+  skill: string;
+  value: number;
+  fullMark?: number;
+}
+
+const SkillRadarChart = ({ data }: { data: SkillPoint[] }) => (
   // Updated: Transparent background
   <div className="w-full h-full flex items-center justify-center">
     <ResponsiveContainer width="100%" height="100%">

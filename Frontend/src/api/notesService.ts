@@ -94,7 +94,7 @@ export const streamChatRequest = async (
   sessionId: string,
   userMessage: string,
   onChunk: (chunk: string) => void,
-  onError: (err: any) => void
+  onError: (err: unknown) => void
 ) => {
   const token = localStorage.getItem("token");
 

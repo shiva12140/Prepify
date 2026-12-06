@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import axios from "axios";
 import { User, Mail, Lock, UserPlus } from "lucide-react";
 import API from "../../api/api";
 
@@ -42,14 +43,13 @@ const SignUp: React.FC<SignUpProps> = ({ onSwitchToSignIn, onAuthSuccess }) => {
       // 3. Pass both to the parent handler
       // This ensures the AuthContext gets the token to persist the session
       onAuthSuccess(loggedInUser, access_token);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Registration/Login error:", err);
 
       let errorMessage = "Registration failed";
-      // Handle FastAPI error details
-      if (err.response && err.response.data && err.response.data.detail) {
-        errorMessage = err.response.data.detail;
-      } else if (err.message) {
+      if (axios.isAxiosError(err) && err.response?.data?.detail) {
+        errorMessage = String(err.response.data.detail);
+      } else if (err instanceof Error && err.message) {
         errorMessage = err.message;
       }
 

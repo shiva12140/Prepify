@@ -1,8 +1,14 @@
+interface InterviewPlaybackProps {
+  audioUrl?: string;
+  transcript: string;
+  highlights: string[];
+}
+
 const InterviewPlayback = ({
   audioUrl,
   transcript,
   highlights,
-}: any) => (
+}: InterviewPlaybackProps) => (
   <div className="bg-white p-5 shadow rounded-xl">
     <h3 className="text-xl font-bold mb-4 text-black"> Interview Playback</h3>
 

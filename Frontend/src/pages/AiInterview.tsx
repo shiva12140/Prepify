@@ -21,7 +21,6 @@ const vapi = new Vapi(VAPI_PUBLIC_KEY);
 function AIInterview() {
   const { username } = useAuth();
   const [viewState, setViewState] = useState<"config" | "interview">("config");
-  const [isSessionActive, setIsSessionActive] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [status, setStatus] = useState("Idle");
@@ -40,14 +39,12 @@ function AIInterview() {
   useEffect(() => {
     vapi.on("call-start", () => {
       setStatus("Connected");
-      setIsSessionActive(true);
       setViewState("interview");
       setIsMuted(false);
     });
 
     vapi.on("call-end", () => {
       setStatus("Call Ended");
-      setIsSessionActive(false);
       setIsSpeaking(false);
       setViewState("config");
     });
@@ -58,7 +55,6 @@ function AIInterview() {
     vapi.on("error", (e) => {
       console.error("Vapi Error:", e);
       setStatus("Error connecting");
-      setIsSessionActive(false);
       setViewState("config");
     });
 
@@ -91,7 +87,7 @@ function AIInterview() {
 
       setStatus("Connecting...");
       vapi.start(data.assistantId, data.overrides);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Error:", err);
       setStatus("Failed to start");
     }
